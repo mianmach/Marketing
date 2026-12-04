@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Love You Barcelona</title>
+<meta name="description" content="Cinematic couple photography in Barcelona. No poses. Real moments, directed by Nuria & Miguel. Only 3 couples a month.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400;1,6..96,500&family=Courier+Prime:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a film you walk into. Short dialogue, never meloso. Confident, intimate, a little bold.
+   IDEA: the page behaves like a film: opening titles, scenes as contact-strip sequences, chapter posters, credits, and a call sheet to book your day.
+   PICTURE: real frames from the sessions, letterboxed full-bleed, with film grain; the couples are the image, never stock.
+   COLOUR and TYPE: Call Sheet palette after dark: warm black #1B1410, film cream #F3E7CE, red #E8432E, gold #D9B45C. Bodoni Moda italic for titles, Courier Prime for dialogue (screenplay), Inter for facts.
+   LAYOUT: full-bleed bands; scenes scroll sideways like a strip; posters in three columns; the booking call sheet in one calm column. */
+:root{color-scheme:dark;--bg:#1B1410;--panel:#241A14;--panel2:#2E2119;--ink:#F3E7CE;--soft:#C9B79A;--faint:#9C8B71;--red:#E8432E;--gold:#D9B45C;--line:rgba(243,231,206,.14);--serif:"Bodoni Moda",Georgia,serif;--mono:"Courier Prime",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;font-style:italic;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+.say{font-family:var(--mono);font-size:17px;line-height:1.5;color:var(--ink)}
+.say span{display:block}
+.lede{color:var(--soft);max-width:60ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font:600 15px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#ff5a43;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* grain over everything, like stock */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);background:linear-gradient(#1B1410ee,#1B141000)}
+.logo{font-family:var(--serif);font-style:italic;font-size:20px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px;font-size:14px;color:var(--soft)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--ink)}
+.lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;font:500 13px Inter,sans-serif;cursor:pointer}
+nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:760px){nav .links{display:none}}
+/* opening titles */
+.open{position:relative;height:100svh;min-height:560px;display:grid;align-items:end;overflow:hidden}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.06);animation:push 14s ease-out forwards}
+@keyframes push{to{transform:scale(1)}}
+.open::before,.open::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}
+.open::before{top:0}.open::after{bottom:0}
+.open .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#1B1410cc 78%,#1B1410);z-index:1}
+.open .copy{position:relative;z-index:3;padding:0 max(5vw,18px) calc(9vh + 36px);max-width:1240px;margin:0 auto;width:100%}
+.sub{font-family:var(--mono);font-size:clamp(17px,2vw,22px);text-shadow:0 1px 8px #000;margin-bottom:22px}
+.sub span{display:block;opacity:0;animation:in .9s ease forwards}
+.sub span:nth-child(1){animation-delay:.6s}.sub span:nth-child(2){animation-delay:2s}
+@keyframes in{to{opacity:1}}
+.open h1{font-size:clamp(44px,7.5vw,96px);max-width:14ch}
+.open .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 26px;color:var(--soft);font-size:15px}
+.open .meta b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sub span{opacity:1}.reveal{opacity:1!important;transform:none!important}}
+/* manifesto */
+.mani{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.mani h2{font-size:clamp(36px,5.4vw,60px)}
+.beats{display:grid;gap:22px;margin-top:8px}
+.beat{border-top:1px solid var(--line);padding-top:16px}
+.beat h3{font-size:24px;margin-bottom:4px}
+.beat p{margin:0;color:var(--soft)}
+@media(max-width:820px){.mani{grid-template-columns:1fr}}
+/* scenes */
+.scene{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.scene .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 30px;padding:0 max(5vw,18px);max-width:1340px;margin:0 auto 22px}
+.tag{font-size:13px;color:var(--gold);margin-bottom:6px}
+.scene h3{font-size:clamp(30px,4vw,44px)}
+.scene .where{color:var(--soft);margin:6px 0 0;max-width:44ch}
+.ctrl{display:flex;gap:8px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.ctrl button:hover{border-color:var(--ink)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,18px) 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;margin:0;scroll-snap-align:start;height:clamp(300px,62vh,620px);background:var(--panel)}
+.strip figure img{height:100%;width:auto;object-fit:cover}
+.strip .card{flex:none;scroll-snap-align:start;width:min(320px,78vw);height:clamp(300px,62vh,620px);background:var(--panel);display:flex;flex-direction:column;justify-content:center;padding:28px}
+.strip .card .say{font-size:18px}
+.strip .card .btn{margin-top:24px;align-self:start}
+.private{position:relative}
+.private img{filter:blur(0)}
+/* chapters */
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.poster{background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+.poster .ph{position:relative;aspect-ratio:3/4;overflow:hidden}
+.poster .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.poster:hover .ph img{transform:scale(1.04)}
+.poster .ph h3{position:absolute;left:20px;right:20px;bottom:18px;font-size:clamp(28px,3vw,38px);text-shadow:0 2px 18px #000}
+.poster .ph .no{position:absolute;top:16px;left:20px;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+.poster .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 50%,#000b)}
+.poster .ph *{z-index:1}
+.poster .bd{padding:22px 20px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.poster .say{font-size:16px}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:14px}
+dl.facts dt{color:var(--faint)}dl.facts dd{margin:0}
+.price{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.price b{font-family:var(--serif);font-size:34px;font-weight:500;white-space:nowrap}
+.price small{color:var(--faint);font-size:13px}
+.poster .btn{width:100%}
+.note{font-size:13px;color:var(--gold)}
+@media(max-width:900px){.posters{grid-template-columns:1fr}.poster .ph{aspect-ratio:4/3}}
+/* inclusions */
+.incl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.incl div{border-top:1px solid var(--line);padding-top:14px}
+.incl b{display:block;font-weight:500;margin-bottom:4px}
+.incl p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:820px){.incl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* credits */
+.credits{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.credits .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.credits .pics img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.roll{font-family:var(--mono);color:var(--soft);font-size:15px;line-height:2;margin-top:24px}
+.roll b{color:var(--ink);font-weight:400}
+@media(max-width:820px){.credits{grid-template-columns:1fr}}
+/* proposal */
+.propose{position:relative;overflow:hidden;min-height:440px;display:grid;align-items:center}
+.propose img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.propose .wrap{position:relative;width:100%}
+/* faq */
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--serif);font-style:italic;font-size:22px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-style:normal;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin:10px 0 0;max-width:68ch}
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:820px){.faq{grid-template-columns:1fr}}
+/* call sheet booking */
+.book{background:var(--panel)}
+.sheet{max-width:760px;margin:0 auto}
+.sheet h2{margin-bottom:8px}
+.step{border-top:1px solid var(--line);padding:26px 0}
+.step>label,.step>.lbl{display:block;font-family:var(--mono);color:var(--gold);font-size:15px;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:14px;cursor:pointer;font:15px/1.35 Inter,sans-serif;min-height:44px}
+.opt em{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.opt small{color:var(--faint)}
+.opt[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.opt:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields .full{grid-column:1/-1}
+@media(max-width:600px){.fields{grid-template-columns:1fr}}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:16px Inter,sans-serif;padding:13px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 20px;font-size:15px;margin-bottom:20px}
+.sum span:nth-child(even){text-align:right;white-space:nowrap}
+.sum .tot{font-family:var(--serif);font-size:26px;color:var(--ink)}
+.err{color:#ff8a78;font-size:14px;min-height:20px;margin:10px 0 0}
+.done{display:none;text-align:center;padding:40px 0}
+.done.on{display:block}
+.demo{font-size:13px;color:var(--faint);margin-top:14px}
+/* end credits */
+.end{position:relative;min-height:80svh;display:grid;align-items:center;text-align:center;overflow:hidden}
+.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.end .wrap{position:relative}
+.end .say{font-size:clamp(20px,2.6vw,28px);margin-bottom:28px}
+footer{padding:40px max(5vw,18px);display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;color:var(--faint);font-size:14px;border-top:1px solid var(--line)}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="logo" href="#top">I Love You Barcelona</a>
+  <div class="links"><a href="#stories" data-es="Historias">Stories</a><a href="#chapters" data-es="Capítulos">Chapters</a><a href="#us" data-es="Nosotros">Us</a><a href="#faq" data-es="Preguntas">Questions</a></div>
+  <button class="lang" id="lang" type="button" aria-label="Cambiar a español">ES</button>
+  <a class="btn" href="#book" data-es="Reserva tu martes">Book your Tuesday</a>
+</nav>
+
+<header class="open" id="top">
+  <img src="img/launico_4.webp" alt="Lau and Nico at sunset on Montjuïc, faces close, about to kiss">
+  <div class="shade"></div>
+  <div class="copy">
+    <div class="sub"><span>— I love you.</span><span>— I love you too.</span></div>
+    <h1 data-es="No posamos parejas. Dirigimos su película.">We don't pose couples. We direct their film.</h1>
+    <div class="meta"><span data-es="Fotografía de parejas en Barcelona">Couple photography in Barcelona</span><span><b data-es="Solo 3 parejas al mes">Only 3 couples a month</b></span><span data-es="Desde €400">From €400</span></div>
+    <div class="cta"><a class="btn" href="#book" data-es="Elige tu martes">Choose your Tuesday</a><a class="btn ghost" href="#stories" data-es="Ver las historias">Watch the stories</a></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap mani">
+    <h2 class="reveal" data-es="Nada de posar delante de la Sagrada Família. Construimos el momento, y luego lo dejamos pasar.">No posing in front of the Sagrada Família. We build the moment, then let it happen.</h2>
+    <div class="beats reveal">
+      <div class="beat"><h3 data-es="Lo escribimos juntos">We write it together</h3><p data-es="Una llamada corta y un moodboard: el lugar, la luz, qué os ponéis.">A short call and a moodboard: the place, the light, what you'll wear.</p></div>
+      <div class="beat"><h3 data-es="Nuria dirige">Nuria directs</h3><p data-es="No tenéis que saber posar. Os damos una escena, no una pose.">You don't need to know how to pose. We give you a scene, not a pose.</p></div>
+      <div class="beat"><h3 data-es="Vosotros solo sentís">You just feel</h3><p data-es="15 a 25 fotos editadas en vuestra galería privada, en 10 días.">15 to 25 edited photos in your private gallery, within 10 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stories" aria-label="Stories"></section>
+
+<section class="band" id="chapters">
+  <div class="wrap">
+    <h2 class="reveal" data-es="Tres capítulos. Elige vuestro género.">Three chapters. Pick your genre.</h2>
+    <p class="lede reveal" data-es="Cada sesión incluye la llamada de planificación, dirección el día y una galería privada.">Every session includes the planning call, direction on the day and a private gallery.</p>
+    <div class="posters" id="posters"></div>
+    <div class="incl">
+      <div><b data-es="Llamada de planificación">A planning call</b><p data-es="Os conocemos y creamos el moodboard juntos.">We get to know you and build the moodboard together.</p></div>
+      <div><b data-es="Ayuda con el estilismo">Help with styling</b><p data-es="Vosotros elegís la ropa; nosotros le damos forma.">You choose what to wear; we help you shape it.</p></div>
+      <div><b data-es="Dirección el día">Direction on the day</b><p data-es="Nuria dirige y los dos fotografiamos.">Nuria directs, and we both photograph.</p></div>
+      <div><b data-es="Galería privada">A private gallery</b><p data-es="Vuestras fotos editadas, listas para descargar, en 10 días.">Your edited photos, ready to download, within 10 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="us">
+  <div class="wrap credits">
+    <div class="pics reveal"><img src="img/about_2.webp" alt="Nuria and Miguel in black and white photo-booth strips" loading="lazy"><img src="img/about_4.webp" alt="Nuria and Miguel kissing in the dark" loading="lazy"></div>
+    <div class="reveal">
+      <h2 data-es="Una pareja, fotografiando parejas.">A couple, photographing couples.</h2>
+      <p class="lede" data-es="Somos Nuria y Miguel. Una pareja mexicana que vive en Barcelona. Nos conocimos detrás de una cámara y nunca nos fuimos. Sabemos lo que se siente al otro lado, por eso nunca os pediremos posar.">We're Nuria & Miguel. A Mexican couple living in Barcelona. We met behind a camera and never really left. We know how it feels on the other side, so we never ask you to pose.</p>
+      <div class="roll"><span data-es="Dirigida por">Directed by</span> <b>Nuria Alférez</b><br><span data-es="Fotografía de">Photographed by</span> <b>Nuria Alférez &amp; Miguel Manzano</b><br><span data-es="Protagonizada por">Starring</span> <b data-es="vosotros dos">the two of you</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band propose">
+  <img src="img/home_1.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="tag" data-es="¿Vas a pedir matrimonio?">Planning to propose?</div>
+    <h2 style="max-width:16ch" data-es="Tú preguntas. Nosotros nos escondemos.">You ask. We hide.</h2>
+    <p class="lede" data-es="Tú te quedas con el momento, y con las fotos de su cara. Cuéntanos el plan y te mandamos precio.">You get the moment — and the photos of their face. Tell us your plan and we'll send you a price.</p>
+    <a class="btn ghost" href="#book" data-es="Planea tu pedida">Plan your proposal</a>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <h2 data-es="Antes de rodar">Before we roll</h2>
+    <div>
+      <details><summary data-es="¿Y si no sabemos posar?">What if we're awkward on camera?</summary><p data-es="Perfecto. No os pedimos poses: os damos escenas. A los diez minutos os olvidáis de la cámara.">Good. We don't ask for poses: we give you scenes. Ten minutes in, you forget the camera is there.</p></details>
+      <details><summary data-es="¿Y si llueve?">What if it rains?</summary><p data-es="Rodamos igual y jugamos con lo que nos dé el día. Si hay tormenta o alerta oficial, movemos la sesión sin coste.">We shoot anyway and play with whatever the day gives us. If there's a storm or an official weather alert, we move your session at no cost.</p></details>
+      <details><summary data-es="¿Cómo funciona la reserva?">How does booking work?</summary><p data-es="Un depósito del 50% guarda vuestro martes. El resto se paga el día antes de la sesión.">A 50% deposit holds your Tuesday. The rest is paid the day before your session.</p></details>
+      <details><summary data-es="¿Podemos cancelar o cambiar la fecha?">Can we cancel or change the date?</summary><p data-es="Con 14 días o más, os devolvemos el depósito. Entre 13 y 4 días, podéis mover la sesión una vez, dentro de 6 meses. Con 3 días o menos, el depósito no se devuelve.">Cancel 14+ days before and we refund your deposit. Between 13 and 4 days before, you can move your session once, within 6 months. With 3 days' notice or less, the deposit isn't refunded.</p></details>
+      <details><summary data-es="¿In The Mood For Love es explícita?">Is In The Mood For Love explicit?</summary><p data-es="No. Es sensual, lenta y cercana, nunca explícita. Nada se comparte sin vuestro permiso por escrito.">No. It's sensual, slow and close — never explicit. Nothing is shared without your written OK.</p></details>
+      <details><summary data-es="¿Por qué solo los martes?">Why only Tuesdays?</summary><p data-es="Porque solo rodamos 3 historias al mes, y les damos todo. No es un truco: es nuestro calendario real.">Because we only shoot 3 stories a month, and we give each one everything. It's not a trick: it's our real calendar.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="book">
+  <form class="sheet" id="sheet" novalidate>
+    <h2 data-es="La hoja de rodaje">The call sheet</h2>
+    <p class="lede" data-es="Tres pasos. Al final pagáis el 50% y el martes es vuestro.">Three steps. Pay 50% at the end and the Tuesday is yours.</p>
+    <div class="step"><div class="lbl" data-es="Escena 1 — El capítulo">Scene 1 — The chapter</div><div class="opts" id="pickCh"></div></div>
+    <div class="step"><div class="lbl" data-es="Escena 2 — Vuestro martes">Scene 2 — Your Tuesday</div><div class="days" id="pickDay"></div></div>
+    <div class="step"><div class="lbl" data-es="Escena 3 — El reparto">Scene 3 — The cast</div>
+      <div class="fields">
+        <input id="n1" autocomplete="name" placeholder="Your name" data-esph="Tu nombre">
+        <input id="n2" placeholder="Their name" data-esph="Su nombre">
+        <input id="em" type="email" autocomplete="email" placeholder="Email">
+        <input id="ph" type="tel" autocomplete="tel" placeholder="WhatsApp">
+        <textarea class="full" id="st" placeholder="Your story in a few lines: anniversary, trip, proposal, just because…" data-esph="Vuestra historia en pocas líneas: aniversario, viaje, pedida, porque sí…"></textarea>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sum" id="sum"></div>
+      <button class="btn" style="width:100%" id="pay" type="submit" data-es="Pagar depósito y reservar">Pay deposit &amp; book</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="demo" data-es="Prototipo: el pago (Stripe, Bizum o Wise) se conecta en la versión final.">Prototype: the payment (Stripe, Bizum or Wise) is connected in the final version.</p>
+    </div>
+  </form>
+  <div class="sheet done" id="done" role="status">
+    <div class="say"><span>— Is it real?</span><span>— It's on the calendar.</span></div>
+    <h2 style="margin-top:20px" id="doneT"></h2>
+    <p class="lede" style="margin:12px auto 0" data-es="Os escribimos en menos de 24 horas para la llamada de planificación.">We'll write within 24 hours to set up the planning call.</p>
+  </div>
+</section>
+
+<section class="end">
+  <img src="img/home_7.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="say"><span>— Should we?</span><span>— We already are.</span></div>
+    <a class="btn" href="#book" data-es="Reserva tu martes">Book your Tuesday</a>
+  </div>
+</section>
+
+<footer>
+  <span>I Love You Barcelona · <span data-es="Fotografía de parejas, dirigida">Couple photography, directed</span></span>
+  <span><a href="https://www.instagram.com/iloveyouarchives/">@iloveyouarchives</a> · hola@iloveyoubarcelona.com</span>
+</footer>
+
+<script>
+{
+const CH=[
+ {id:'city',no:'I',t:'Love & The City',es:'Tu primera sesión juntos.',en:'Your first session together.',a:'— Stay a little longer.',b:"— I wasn't planning on leaving.",where:["Barcelona's streets","Las calles de Barcelona"],time:'1.5 h',ph:'15–20',p:400,img:'giulicami_1',open:true},
+ {id:'wild',no:'II',t:'Wild At Heart',es:'Cuando preferís salir de la ciudad.',en:"When you'd rather leave the city.",a:'— Where are we going?',b:'— Wherever the light takes us.',where:['Coast, nature or mountains','Costa, naturaleza o montaña'],time:'2 h',ph:'20–25',p:550,img:'wooreejaehyun_2',open:true},
+ {id:'mood',no:'III',t:'In The Mood For Love',es:'Nuestra sesión más íntima.',en:'Our most intimate session.',a:"— Don't look at the camera.",b:"— I wasn't.",where:['Your home or a hotel room','Vuestra casa o un hotel'],time:'2 h',ph:'20–25',p:650,img:'ameale_3',open:true,priv:true}
+];
+const SC=[
+ {ch:'Love & The City',who:'Lau & Nico',en:'An afternoon walking Montjuïc. Late sun, quiet corners and the whole city below.',es:'Una tarde caminando por Montjuïc. Sol bajo, rincones tranquilos y toda la ciudad a los pies.',a:'— Is that the Sagrada Família?',b:"— I wasn't looking.",img:['home_1','launico_2','launico_5','home_3','launico_3']},
+ {ch:'Wild At Heart',who:'Wooree & Jaehyun',en:'A sailboat off the coast of Sitges. Golden hour, salt air and nowhere else to be.',es:'Un velero frente a Sitges. Hora dorada, aire salado y ningún otro sitio donde estar.',a:'— Where are we going?',b:'— Nowhere. That’s the point.',img:['home_4','wooreejaehyun_2','wooreejaehyun_4','home_9','wooreejaehyun_5']},
+ {ch:'Love & The City',who:'Giulia & Camilo',en:'Through the streets of El Born. Old stone, quick steps and a lot of laughing.',es:'Por las calles del Born. Piedra vieja, pasos rápidos y muchas risas.',a:'— Run.',b:'— Only if you catch me.',img:['giulicami_3','giulicami_2','giulicami_4','giulicami_1','giulicami_5']},
+ {ch:'In The Mood For Love',who:'América & Alejandro',en:'A session at their home in Barcelona. Sunset light, no script, just the two of them.',es:'Una sesión en su casa de Barcelona. Luz de atardecer, sin guion, solo ellos dos.',a:"— Don't look at the camera.",b:"— I wasn't.",img:['ameale_4','ameale_5','home_6','ameale_3','ameale_2']}
+];
+const L=()=>document.documentElement.lang==='es';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pick={ch:null,day:null};
+
+function scenes(){
+  $('#stories').innerHTML=SC.map((s,i)=>`<div class="scene">
+   <div class="head"><div><div class="tag">${L()?'Escena':'Scene'} ${i+1} · ${esc(s.ch)}</div><h3>${esc(s.who)}</h3><p class="where">${esc(L()?s.es:s.en)}</p></div>
+   <div class="ctrl"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div>
+   <div class="strip" tabindex="0" aria-label="${esc(s.who)}">${s.img.map(n=>`<figure><img src="img/${n}.webp" alt="${esc(s.who)}, ${esc(s.ch)}" loading="lazy"></figure>`).join('')}
+   <div class="card"><div class="say"><span>${esc(s.a)}</span><span>${esc(s.b)}</span></div><a class="btn" href="#book">${L()?'¿Podríamos ser nosotros?':'Could this be us?'}</a></div></div></div>`).join('');
+}
+function posters(){
+  $('#posters').innerHTML=CH.map(c=>`<article class="poster reveal in">
+   <div class="ph"><img src="img/${c.img}.webp" alt="${esc(c.t)}" loading="lazy"><span class="no">${c.no}</span><h3>${esc(c.t)}</h3></div>
+   <div class="bd"><p style="margin:0;color:var(--soft)">${esc(L()?c.es:c.en)}</p><div class="say"><span>${esc(c.a)}</span><span>${esc(c.b)}</span></div>
+   <dl class="facts"><dt>${L()?'Dónde':'Where'}</dt><dd>${esc(c.where[L()?1:0])}</dd><dt>${L()?'Tiempo':'Time'}</dt><dd>${c.time}</dd><dt>${L()?'Fotos':'Photos'}</dt><dd>${c.ph} ${L()?'editadas':'edited'}</dd><dt>${L()?'Entrega':'Delivery'}</dt><dd>${L()?'En 10 días':'Within 10 days'}</dd></dl>
+   ${c.priv?`<p class="note">${L()?'Nada se comparte sin vuestro OK por escrito.':'Nothing is shared without your written OK.'}</p>`:''}
+   <div class="price"><b>€${c.p}</b><small>${L()?'depósito':'deposit'} €${c.p/2}</small></div>
+   <a class="btn" href="#book" data-ch="${c.id}">${L()?'Reservar este capítulo':'Book this chapter'}</a></div></article>`).join('');
+}
+/* Real calendar: list dates already taken here (YYYY-MM-DD). Max 3 sessions a month. */
+const TAKEN=[];
+const MAX=3;
+function tuesdays(){
+  const out=[],d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+7);
+  while(d.getDay()!==2)d.setDate(d.getDate()+1);
+  for(let i=0;i<8;i++){out.push(new Date(d));d.setDate(d.getDate()+7)}
+  return out;
+}
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function sheet(){
+  $('#pickCh').innerHTML=CH.map(c=>`<button type="button" class="opt" data-c="${c.id}" aria-pressed="${pick.ch===c.id}"><em>${esc(c.t)}</em><small>€${c.p} · ${c.time}</small></button>`).join('');
+  const loc=L()?'es-ES':'en-GB';
+  $('#pickDay').innerHTML=tuesdays().map(d=>{const k=key(d),m=k.slice(0,7);const used=TAKEN.filter(t=>t.startsWith(m)).length;const off=TAKEN.includes(k)||used>=MAX;
+    return `<button type="button" class="opt" data-d="${k}" aria-pressed="${pick.day===k}" ${off?'disabled':''}><em>${d.toLocaleDateString(loc,{day:'numeric',month:'short'})}</em><small>${off?(L()?'Completo':'Taken'):(MAX-used)+(L()?' de 3 libres este mes':' of 3 left this month')}</small></button>`}).join('');
+  summary();
+}
+function summary(){
+  const c=CH.find(x=>x.id===pick.ch);
+  if(!c){$('#sum').innerHTML=`<span style="color:var(--faint)">${L()?'Elige un capítulo y un martes.':'Pick a chapter and a Tuesday.'}</span>`;return}
+  const d=pick.day?new Date(pick.day+'T12:00').toLocaleDateString(L()?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long'}):'—';
+  $('#sum').innerHTML=`<span>${esc(c.t)}</span><span>€${c.p}</span><span>${esc(d)}</span><span></span><span>${L()?'El día antes':'The day before'}</span><span>€${c.p/2}</span><span class="tot">${L()?'Depósito hoy (50%)':'Deposit today (50%)'}</span><span class="tot">€${c.p/2}</span>`;
+}
+function render(){scenes();posters();sheet()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.ctrl button');
+  if(b){const s=b.closest('.scene').querySelector('.strip');s.scrollBy({left:b.dataset.d*s.clientWidth*.7,behavior:'smooth'});return}
+  const o=e.target.closest('#pickCh .opt');if(o){pick.ch=o.dataset.c;sheet();return}
+  const t=e.target.closest('#pickDay .opt');if(t&&!t.disabled){pick.day=t.dataset.d;sheet();return}
+  const p=e.target.closest('[data-ch]');if(p){pick.ch=p.dataset.ch;sheet()}
+});
+document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.strip');if(!s)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();s.scrollBy({left:(e.key==='ArrowRight'?1:-1)*s.clientWidth*.7,behavior:'smooth'})}});
+$('#sheet').addEventListener('submit',e=>{
+  e.preventDefault();
+  const miss=!pick.ch?(L()?'Elige un capítulo.':'Pick a chapter.'):!pick.day?(L()?'Elige un martes.':'Pick a Tuesday.'):!$('#n1').value.trim()?(L()?'Dinos tu nombre.':'Tell us your name.'):!/^\S+@\S+\.\S+$/.test($('#em').value)?(L()?'Revisa el email.':'Check your email.'):'';
+  $('#err').textContent=miss;if(miss)return;
+  const c=CH.find(x=>x.id===pick.ch);
+  $('#doneT').textContent=(L()?'Vuestro martes está guardado: ':'Your Tuesday is held: ')+c.t;
+  $('#sheet').style.display='none';$('#done').classList.add('on');
+});
+/* language */
+const tx=[...document.querySelectorAll('[data-es]')];tx.forEach(n=>n.dataset.en=n.textContent);
+const phs=[...document.querySelectorAll('[data-esph]')];phs.forEach(n=>n.dataset.enph=n.placeholder);
+function lang(es){
+  document.documentElement.lang=es?'es':'en';
+  tx.forEach(n=>n.textContent=es?n.dataset.es:n.dataset.en);
+  phs.forEach(n=>n.placeholder=es?n.dataset.esph:n.dataset.enph);
+  $('#lang').textContent=es?'EN':'ES';$('#lang').setAttribute('aria-label',es?'Switch to English':'Cambiar a español');
+  try{localStorage.setItem('ily-lang',es?'es':'en')}catch(_){}
+  render();
+}
+$('#lang').addEventListener('click',()=>lang(!L()));
+let start=false;try{start=localStorage.getItem('ily-lang')==='es'}catch(_){}
+if(!start&&/^es|^ca/.test(navigator.language||''))start=true;
+lang(start);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
+}
+</script>
+</body>
+</html>

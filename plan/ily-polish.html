@@ -1,0 +1,77 @@
+<!-- I LOVE YOU BARCELONA · capa de pulido visual v1 (2026-12-14)
+     DÓNDE PEGAR: Squarespace > Settings > Advanced > Code Injection > FOOTER. Guardar.
+     QUÉ HACE: movimiento elegante y sutil (aparecer al hacer scroll, tarjetas que se elevan, fotos que respiran).
+     No cambia colores, textos ni estructura. Se suma a tu CSS actual (.ily-h).
+     CÓMO QUITARLO: borrar este bloque entero del Code Injection. Nada más depende de él.
+     Respeta "reducir movimiento" del dispositivo y, sin JavaScript, todo se ve normal. -->
+<style id="ily-polish">
+:root{--ily-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 1 · Aparecer suavemente al hacer scroll (solo si el JS está activo y no hay "reducir movimiento") */
+@keyframes ilyUp{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:no-preference){
+  html.ily-js .ily-h .ily-rv:not(.is-in){opacity:0}
+  html.ily-js .ily-h .ily-rv.is-in{animation:ilyUp 1s var(--ily-ease) backwards;animation-delay:var(--d,0s)}
+}
+
+/* 2 · Tarjetas de sesiones: se elevan y la foto respira */
+.ily-h .ily-card{transition:transform .6s var(--ily-ease),box-shadow .6s var(--ily-ease)}
+.ily-h .ily-pic{overflow:hidden}
+.ily-h .ily-pic img{transition:transform 1.4s var(--ily-ease)}
+@media (hover:hover){
+  .ily-h .ily-card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -28px rgba(46,12,12,.45)}
+  .ily-h .ily-card:hover .ily-pic img{transform:scale(1.05)}
+  .ily-h .ily-card.is-soon:hover .ily-pic img{filter:grayscale(.2)}
+}
+
+/* 3 · Botones: un toque de vida (color ya lo tienes) */
+.ily-h .ily-btn{transition:background-color .35s var(--ily-ease),color .35s var(--ily-ease),border-color .35s var(--ily-ease),transform .35s var(--ily-ease),box-shadow .35s var(--ily-ease)}
+@media (hover:hover){
+  .ily-h .ily-fill:hover{transform:translateY(-2px);box-shadow:0 14px 24px -14px rgba(186,34,30,.7)}
+  .ily-h .ily-line:hover{transform:translateY(-2px)}
+}
+.ily-h .ily-btn:active{transform:translateY(0)}
+
+/* 4 · Enlaces subrayados: el subrayado se dibuja al pasar el cursor */
+.ily-h .ily-link{border-bottom:0;background:linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat;transition:background-size .5s var(--ily-ease)}
+@media (hover:hover){.ily-h .ily-link:hover{background-size:0 1px;background-position:right bottom}}
+
+/* 5 · Preguntas frecuentes: el título se tiñe de rojo al abrir */
+.ily-h summary{transition:color .3s}
+.ily-h details[open] summary{color:var(--red)}
+</style>
+<script id="ily-polish-js">
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!('IntersectionObserver' in window))return;
+  var doc=document.documentElement;
+  function init(){
+    var root=document.querySelector('.ily-h'); if(!root)return;
+    var items=[];
+    function add(list,step){
+      Array.prototype.forEach.call(list,function(el,i){
+        el.classList.add('ily-rv'); el.style.setProperty('--d',(i*step).toFixed(2)+'s'); items.push(el);
+      });
+    }
+    // un bloque por sección; las listas con escalonado
+    add(root.querySelectorAll('.ily-hero .ily-in'),0);
+    add(root.querySelectorAll('.ily-about .ily-in > *'),.15);
+    add(root.querySelectorAll('.ily-how .ily-in > h2'),0);
+    add(root.querySelectorAll('.ily-steps li'),.12);
+    add(root.querySelectorAll('.ily-sessions .ily-in > h2, .ily-sessions .ily-intro'),.1);
+    add(root.querySelectorAll('.ily-card'),.14);
+    add(root.querySelectorAll('.ily-propose .ily-in'),0);
+    add(root.querySelectorAll('.ily-faq .ily-in'),0);
+    doc.classList.add('ily-js');
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el);});
+    // red de seguridad: si algo no se revela en 5 s, mostrarlo
+    setTimeout(function(){items.forEach(function(el){el.classList.add('is-in');});},5000);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>

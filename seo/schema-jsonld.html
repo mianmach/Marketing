@@ -1,0 +1,55 @@
+<!--
+  I Love You Barcelona: datos estructurados (JSON-LD)
+  DÓNDE PEGARLO: Squarespace > Configuración > Avanzado > Inyección de código > ENCABEZADO (Header).
+  Va en todo el sitio. No incluye reseñas ni estrellas: se añaden SOLO cuando existan reseñas reales en Google.
+  Después de pegar: comprobar en https://search.google.com/test/rich-results con la home.
+  PENDIENTE Miguel: cuando exista el perfil de Google Business, pegar su enlace en "sameAs" (línea marcada).
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.iloveyoubarcelona.com/#business",
+      "name": "I Love You Barcelona",
+      "alternateName": "I Love You Barcelona: Couple & Proposal Photographers",
+      "description": "Directed, cinematic couple and marriage proposal photo sessions in Barcelona, by Nuria Alférez and Miguel Manzano.",
+      "url": "https://www.iloveyoubarcelona.com/",
+      "email": "hola@iloveyoubarcelona.com",
+      "telephone": "+34674404534",
+      "image": "https://static1.squarespace.com/static/67bdabe9ae245a48627386aa/t/6ae74bb36a8cc7772f6f5c55/1793543091442/2.png?format=1500w",
+      "priceRange": "€400–€650",
+      "currenciesAccepted": "EUR",
+      "areaServed": { "@type": "City", "name": "Barcelona" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Barcelona", "addressRegion": "Catalunya", "addressCountry": "ES" },
+      "knowsLanguage": ["es", "en"],
+      "founder": [
+        { "@type": "Person", "name": "Nuria Alférez", "sameAs": "https://www.instagram.com/nuria.alferez/" },
+        { "@type": "Person", "name": "Miguel Manzano", "sameAs": "https://www.instagram.com/ojodearbol/" }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/iloveyouarchives/"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Photo sessions",
+        "itemListElement": [
+          { "@type": "Offer", "price": "400", "priceCurrency": "EUR",
+            "url": "https://www.iloveyoubarcelona.com/services",
+            "itemOffered": { "@type": "Service", "name": "Love & The City: couple photoshoot in Barcelona", "description": "1.5 hours in Barcelona's streets, 15–20 edited photos delivered within 10 days." } },
+          { "@type": "Offer", "price": "550", "priceCurrency": "EUR", "availability": "https://schema.org/PreOrder",
+            "url": "https://www.iloveyoubarcelona.com/services",
+            "itemOffered": { "@type": "Service", "name": "Wild At Heart: couple photoshoot in nature near Barcelona", "description": "2 hours in nature or mountains, 20–25 edited photos delivered within 10 days." } },
+          { "@type": "Offer", "price": "650", "priceCurrency": "EUR",
+            "url": "https://www.iloveyoubarcelona.com/services",
+            "itemOffered": { "@type": "Service", "name": "In The Mood For Love: intimate couple session in Barcelona", "description": "Private, tasteful intimate session. 20–25 edited photos delivered within 10 days. Nothing is shared without written consent." } },
+          { "@type": "Offer",
+            "url": "https://www.iloveyoubarcelona.com/marriage-proposal-photographer-barcelona",
+            "itemOffered": { "@type": "Service", "name": "Marriage proposal photography in Barcelona", "description": "Hidden photographers capture your surprise proposal in Barcelona." } }
+        ]
+      }
+    }
+  ]
+}
+</script>

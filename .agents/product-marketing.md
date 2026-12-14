@@ -9,7 +9,7 @@
 **Product category:** Couple / romantic photography experience (Barcelona)
 **Product type:** Local creative service — in-person session + edited digital gallery
 **Business model:** Per-session pricing, three tiers (€400 / €550 / €650). No repeat-session guarantee offered. Future planned upsell: a personalized printed calendar, offered seasonally (e.g. Nov/Dec) to past clients — not live yet.
-**Site:** www.iloveyoubarcelona.com (hosted on Squarespace) · Instagram (brand): @iloveyoutoobcn
+**Site:** www.iloveyoubarcelona.com (hosted on Squarespace) · Instagram (brand): @iloveyouarchives
 
 ## Target Audience
 **Target customers:** Couples — both Barcelona locals and tourists/visitors who book in advance.
@@ -87,14 +87,14 @@ Not applicable — B2C, single decision-maker unit (the couple).
 **Metrics:** None yet — pre-launch.
 **Customers:** None named yet — currently building portfolio through test sessions.
 **Instagram:**
-- @iloveyoutoobcn — brand feed, main portfolio proof for prospective clients
+- @iloveyouarchives — brand feed, main portfolio proof for prospective clients
 - @ojodearbol — Miguel Manzano's personal fine-art portfolio (nature/sensual editorial work)
 - @nuria.alferez — Nuria Alférez's personal fine-art portfolio (editorial/sensual portrait work)
 **Testimonials:** None yet — TBD as portfolio sessions complete.
 **Value themes:**
 | Theme | Proof |
 |-------|-------|
-| Real artistic direction, not generic tourist photos | Portfolio on @iloveyoutoobcn |
+| Real artistic direction, not generic tourist photos | Portfolio on @iloveyouarchives |
 | Founders are working artists, not just "a photographer" | @ojodearbol, @nuria.alferez personal portfolios |
 
 ## Goals

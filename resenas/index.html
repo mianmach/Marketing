@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reseña I Love You Barcelona</title>
-<meta name="claude:search" content="Página en tres pasos para que parejas dejen una reseña de su sesión de fotos: eligen estrellas, escriben con ayuda de frases para empezar, y un botón copia el texto y abre Google para pegarlo y publicarlo. Fondo crema, serif ligera en rojo y botones rojos cuadrados. En español e inglés.">
+<meta name="claude:search" content="Página en tres pasos para que parejas dejen una reseña de su sesión de fotos: eligen estrellas, escriben con ayuda de preguntas sobre la sesión, copian el texto con un botón y abren Google con otro para pegarlo y publicarlo. Fondo crema, serif ligera en rojo y botones rojos cuadrados. En español e inglés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
@@ -38,10 +38,17 @@ h1{font:300 clamp(42px,11vw,60px)/1.02 var(--serif);color:var(--rojo);margin:0 0
 .ideas-t{font:400 14px var(--sans);color:var(--cafe);margin:0 0 10px}
 .ideas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .ideas button{font:400 15px/1.3 var(--sans);background:transparent;color:var(--rojo);border:1px solid var(--rojo);border-radius:0;padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
-.ideas button::before{content:"+ "}
+.pista{min-height:0;font:italic 400 23px/1.3 var(--serif);color:var(--rojo);margin:0 0 10px}
+.pista:empty{display:none}
 .ideas button:hover{background:var(--claro)}
 .ideas button.usada{opacity:.4}
-.ideas button.usada::before{content:"✓ "}
+.ideas button[aria-pressed="true"]{background:var(--rojo);color:var(--crema);opacity:1}
+.botones{display:grid;gap:10px}
+.accion.sec{background:transparent;color:var(--rojo);border:1px solid var(--rojo)}
+.accion.sec.listo{background:var(--rojo);color:var(--crema)}
+.respaldo{display:none;margin:12px 0 0;font:400 14px/1.45 var(--sans)}
+.respaldo.ver{display:block}
+.respaldo div{margin:8px 0 0;padding:12px;background:#fff;border:1px dashed var(--rojo);font-size:16px;-webkit-user-select:all;user-select:all;white-space:pre-wrap}
 textarea{display:block;width:100%;min-height:190px;resize:vertical;font:400 17px/1.55 var(--sans);color:var(--cafe);background:var(--claro);border:1px solid var(--rojo);border-radius:0;padding:16px;margin:0 0 8px}
 textarea::placeholder{color:#8a6b66}
 .bajo{display:flex;justify-content:space-between;gap:12px;font:400 13px var(--sans);color:var(--rojo)}
@@ -96,8 +103,9 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid va
   </section>
 
   <section class="paso">
-    <div class="cab"><span class="num">2</span><div><h2><label for="texto" data-k="p2">Escriban su reseña</label></h2><small data-k="p2s">Toquen una frase para empezar y complétenla a su manera.</small></div></div>
+    <div class="cab"><span class="num">2</span><div><h2><label for="texto" data-k="p2">Escriban su reseña</label></h2><small data-k="p2s">Toquen una pregunta y respóndanla con sus palabras.</small></div></div>
     <div class="ideas" id="ideas"></div>
+    <p class="pista" id="pista" aria-live="polite"></p>
     <textarea id="texto" maxlength="1500"></textarea>
     <div class="bajo"><span id="cuenta"></span><button type="button" id="borrar" data-k="borrar">Borrar</button></div>
   </section>
@@ -108,12 +116,12 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid va
       <p data-k="gp">Al tocar el botón, su texto se copia y se abre Google. Allí:</p>
       <ol id="g-pasos"></ol>
     </div>
-    <a id="enviar" class="accion" aria-disabled="true" href="https://search.google.com/local/writereview?placeid=ChIJZ5vI0LRbCK0RDdcFyG76YQE" target="_blank" rel="noopener">Copiar y abrir Google</a>
-    <div class="estado" id="estado" role="status" aria-live="polite"></div>
-    <div class="aviso" id="aviso" role="alert">
-      <b id="av-t"></b><span id="av-p"></span>
-      <div class="fila"><button type="button" id="recopiar"></button><a id="reabrir" href="https://search.google.com/local/writereview?placeid=ChIJZ5vI0LRbCK0RDdcFyG76YQE" target="_blank" rel="noopener"></a></div>
+    <div class="botones">
+      <button type="button" id="enviar" class="accion" aria-disabled="true">Copiar mi reseña</button>
+      <a id="abrir" class="accion sec" href="https://search.google.com/local/writereview?placeid=ChIJZ5vI0LRbCK0RDdcFyG76YQE" target="_blank" rel="noopener">Abrir Google</a>
     </div>
+    <div class="estado" id="estado" role="status" aria-live="polite"></div>
+    <div class="respaldo" id="respaldo"><span id="resp-t"></span><div id="resp-txt"></div></div>
   </section>
 
   <p class="gracias" data-k="gracias">Gracias por confiarnos su historia. — Miguel y Nuria</p>
@@ -126,35 +134,45 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1
 const MINI='<span class="mini" aria-hidden="true">'+STAR.repeat(5)+'</span>';
 const L={
 es:{titulo:"Cuéntennos cómo les fue",intro:"Tres pasos, dos minutos. Sus palabras ayudan a otras parejas a animarse.",
- p1:"Elijan sus estrellas",p2:"Escriban su reseña",p2s:"Toquen una frase para empezar y complétenla a su manera. Lo concreto es lo que más ayuda.",
- p3:"Copien y peguen en Google",gp:"Al tocar el botón, su texto se copia y se abre Google. Allí:",
+ p1:"Elijan sus estrellas",p2:"Escriban su reseña",p2s:"Toquen una pregunta y respóndanla con sus palabras. Las mejores reseñas cuentan cómo llegaron, qué pasó durante la sesión y qué sintieron al ver las fotos.",
+ p3:"Copien y peguen en Google",gp:"Primero toquen «Copiar mi reseña». Luego «Abrir Google». Allí:",
  g:['Toquen <b>otra vez las estrellas</b>'+MINI+' (Google no las recibe de aquí).','<b>Mantengan presionado</b> el cuadro de texto y elijan <span class="chip">Pegar</span>.','Toquen <span class="chip">Publicar</span>. ¡Listo!'],
- ph:"Por ejemplo: Hicimos la sesión en el Gòtic al atardecer. Estábamos nerviosos, pero a los cinco minutos ya nos reíamos…",
+ ph:"Escriban aquí, como se lo contarían a un amigo…",
  notas:["","Gracias por decírnoslo.","Gracias, nos sirve para mejorar.","Gracias. Cuéntennos qué faltó.","¡Qué bien! Gracias.","¡Nos alegra muchísimo!"],
- ideas:[["¿Dónde y cuándo?","Hicimos nuestra sesión en "],["Nervios","Al principio estábamos "],["El momento favorito","Nuestro momento favorito fue cuando "],["Miguel y Nuria","Miguel y Nuria nos hicieron sentir "],["Las fotos","Cuando vimos las fotos "],["Un consejo","A otra pareja le diríamos que "]],
- boton:"Copiar y abrir Google",falta1:"Falta elegir las estrellas (paso 1).",falta2:"Escriban al menos una frase (paso 2).",listo:"Todo listo.",
- ok:"Texto copiado",okp:"En Google: toquen las estrellas otra vez, mantengan presionado el cuadro, elijan Pegar y toquen Publicar.",otra:"Copiar de nuevo",abrir:"Abrir Google otra vez",
- manual:"No se pudo copiar solo",manualp:"Su texto quedó seleccionado arriba: manténganlo presionado, elijan Copiar y luego abran Google.",
+ ideas:[["Antes de empezar","¿Cómo se sentían antes de la sesión? ¿Nervios, dudas, «no sabemos posar»?"],
+  ["La dirección","¿Cómo los guiaron Nuria y Miguel? ¿Qué les pedían hacer?"],
+  ["¿Jugando?","¿En algún momento sintieron que solo estaban jugando y divirtiéndose, sin posar?"],
+  ["Las fotos","¿Qué sintieron al ver las fotos? ¿Se imaginaban ese resultado a partir de esos momentos?"],
+  ["Lo fácil","¿Tuvieron que hacer algo difícil, o ellos se encargaron de crear el momento?"],
+  ["Un consejo","¿Qué le dirían a una pareja que no se siente cómoda frente a la cámara?"]],
+ boton:"Copiar mi reseña",copiada:"Reseña copiada",abrir:"Abrir Google",falta1:"Falta elegir las estrellas (paso 1).",falta2:"Escriban al menos una frase (paso 2).",listo:"Todo listo.",
+ ok:"Copiada. Ahora toquen «Abrir Google».",
+ resp:"Si al pegar en Google no aparece nada, mantengan presionado este texto, elijan Copiar y vuelvan a pegar:",
  borrar:"Borrar",borrarq:"¿Borrar el texto?",gracias:"Gracias por confiarnos su historia. — Miguel y Nuria",
  pie:"La reseña se publica desde su propia cuenta de Google. Nosotros no vemos su cuenta ni su texto antes de que lo publiquen.",
- star:" estrellas",uno:" estrella",car:" caracteres",cal:"Calificación"},
+ star:" estrellas",uno:" estrella",cal:"Calificación"},
 en:{titulo:"Tell us how it went",intro:"Three steps, two minutes. Your words help other couples take the leap.",
- p1:"Pick your stars",p2:"Write your review",p2s:"Tap a phrase to get started and finish it your way. Specific details help the most.",
- p3:"Copy and paste into Google",gp:"When you tap the button, your text is copied and Google opens. There:",
+ p1:"Pick your stars",p2:"Write your review",p2s:"Tap a question and answer it in your own words. The best reviews tell how you arrived, what happened during the session and how you felt seeing the photos.",
+ p3:"Copy and paste into Google",gp:"First tap “Copy my review”. Then “Open Google”. There:",
  g:['Tap <b>the stars again</b>'+MINI+' (Google doesn\'t get them from here).','<b>Long-press</b> the text box and choose <span class="chip">Paste</span>.','Tap <span class="chip">Post</span>. Done!'],
- ph:"For example: We did our session in the Gothic Quarter at sunset. We were nervous, but within five minutes we were laughing…",
+ ph:"Write here, the way you'd tell a friend…",
  notas:["","Thanks for telling us.","Thank you, it helps us improve.","Thanks. Tell us what was missing.","Lovely, thank you!","We're so happy to hear it!"],
- ideas:[["Where and when?","We did our session in "],["Nerves","At first we felt "],["Favourite moment","Our favourite moment was when "],["Miguel and Nuria","Miguel and Nuria made us feel "],["The photos","When we saw the photos "],["Advice","We'd tell another couple to "]],
- boton:"Copy and open Google",falta1:"Pick your stars first (step 1).",falta2:"Write at least one sentence (step 2).",listo:"All set.",
- ok:"Text copied",okp:"On Google: tap the stars again, long-press the box, choose Paste and tap Post.",otra:"Copy again",abrir:"Open Google again",
- manual:"Couldn't copy automatically",manualp:"Your text is selected above: long-press it, choose Copy, then open Google.",
+ ideas:[["Before","How did you feel before the session? Nervous, unsure, “we can't pose”?"],
+  ["The direction","How did Nuria and Miguel guide you? What did they ask you to do?"],
+  ["Just playing?","Did it ever feel like you were just playing and having fun, not posing?"],
+  ["The photos","How did you feel seeing the photos? Did you imagine those moments would turn into that?"],
+  ["Easy","Did you have to do anything hard, or did they take care of building the moment?"],
+  ["Advice","What would you tell a couple who feels awkward in front of the camera?"]],
+ boton:"Copy my review",copiada:"Review copied",abrir:"Open Google",falta1:"Pick your stars first (step 1).",falta2:"Write at least one sentence (step 2).",listo:"All set.",
+ ok:"Copied. Now tap “Open Google”.",
+ resp:"If nothing appears when you paste in Google, long-press this text, choose Copy and paste again:",
  borrar:"Clear",borrarq:"Clear the text?",gracias:"Thank you for trusting us with your story. — Miguel & Nuria",
  pie:"The review is posted from your own Google account. We can't see your account or your text before you post it.",
- star:" stars",uno:" star",car:" characters",cal:"Rating"}};
+ star:" stars",uno:" star",cal:"Rating"}};
 
 const $=id=>document.getElementById(id);
-const texto=$("texto"),enviar=$("enviar"),estado=$("estado"),aviso=$("aviso"),cont=$("estrellas");
-let lang=(navigator.language||"es").slice(0,2)==="es"?"es":"en",rating=0;
+const texto=$("texto"),enviar=$("enviar"),abrir=$("abrir"),estado=$("estado"),cont=$("estrellas");
+let lang=(navigator.language||"es").slice(0,2)==="es"?"es":"en",rating=0,activa=-1,copiado=false;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const g=store.get("ilyb-lang");if(g==="es"||g==="en")lang=g;
 texto.value=store.get("ilyb-texto")||"";
@@ -170,62 +188,69 @@ function pintar(){
     b.setAttribute("aria-label",(i+1)+(i===0?L[lang].uno:L[lang].star));});
   $("nota").textContent=L[lang].notas[rating];
 }
-function largo(){return texto.value.trim().length}
 function validar(){
-  const d=L[lang],ok=rating>0&&largo()>=15;
+  const d=L[lang],ok=rating>0&&texto.value.trim().length>=15;
   enviar.setAttribute("aria-disabled",ok?"false":"true");
   $("cuenta").textContent=texto.value.length?texto.value.length+" / 1500":"";
-  estado.textContent=ok?d.listo:"";
-  enviar.classList.remove("copiado");aviso.classList.remove("ver");
+  copiado=false;enviar.classList.remove("copiado");enviar.textContent=d.boton;abrir.classList.remove("listo");
+  estado.textContent=ok?d.listo:"";$("respaldo").classList.remove("ver");
 }
-function marcarIdeas(){
-  [...$("ideas").children].forEach((b,i)=>b.classList.toggle("usada",texto.value.includes(L[lang].ideas[i][1].trim())));
+function pintarIdeas(){
+  const d=L[lang];
+  [...$("ideas").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===activa)));
+  $("pista").textContent=activa>=0?d.ideas[activa][1]:"";
 }
 function idioma(){
   const d=L[lang];
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-k]").forEach(e=>{if(typeof d[e.dataset.k]==="string")e.textContent=d[e.dataset.k];});
   cont.setAttribute("aria-label",d.cal);
-  texto.placeholder=d.ph;enviar.textContent=d.boton;
-  $("recopiar").textContent=d.otra;$("reabrir").textContent=d.abrir;
+  texto.placeholder=d.ph;abrir.textContent=d.abrir;$("resp-t").textContent=d.resp;
   $("g-pasos").innerHTML=d.g.map(p=>"<li><span>"+p+"</span></li>").join("");
   const ideas=$("ideas");ideas.innerHTML="";
-  d.ideas.forEach(([t,f])=>{
+  d.ideas.forEach(([t],i)=>{
     const b=document.createElement("button");b.type="button";b.textContent=t;
-    b.addEventListener("click",()=>{
-      const v=texto.value.replace(/\s+$/,"");
-      texto.value=(v?v+(/[.!?…]$/.test(v)?" ":". "):"")+f;
-      texto.focus();texto.setSelectionRange(texto.value.length,texto.value.length);
-      store.set("ilyb-texto",texto.value);validar();marcarIdeas();
-    });
+    b.addEventListener("click",()=>{activa=i;pintarIdeas();texto.focus();});
     ideas.appendChild(b);
   });
   $("b-es").setAttribute("aria-pressed",String(lang==="es"));$("b-en").setAttribute("aria-pressed",String(lang==="en"));
-  pintar();validar();marcarIdeas();
+  pintar();validar();pintarIdeas();
 }
 $("b-es").addEventListener("click",()=>{lang="es";store.set("ilyb-lang",lang);idioma();});
 $("b-en").addEventListener("click",()=>{lang="en";store.set("ilyb-lang",lang);idioma();});
-texto.addEventListener("input",()=>{store.set("ilyb-texto",texto.value);validar();marcarIdeas();});
+texto.addEventListener("input",()=>{store.set("ilyb-texto",texto.value);validar();});
 $("borrar").addEventListener("click",()=>{if(!texto.value)return;
-  const b=$("borrar");if(b.dataset.c){texto.value="";store.set("ilyb-texto","");delete b.dataset.c;b.textContent=L[lang].borrar;validar();marcarIdeas();texto.focus();}
+  const b=$("borrar");if(b.dataset.c){texto.value="";store.set("ilyb-texto","");delete b.dataset.c;b.textContent=L[lang].borrar;validar();texto.focus();}
   else{b.dataset.c="1";b.textContent=L[lang].borrarq;setTimeout(()=>{delete b.dataset.c;b.textContent=L[lang].borrar;},3000);}});
 
-function copiaVieja(t){
-  const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;opacity:0";
-  document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();return r;
+// Copia síncrona dentro del toque (lo más fiable en iPhone) y, además, la API moderna.
+function copiaSincrona(t){
+  const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");
+  a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+  document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);
+  let r=false;try{r=document.execCommand("copy")}catch(e){}
+  a.remove();window.getSelection&&window.getSelection().removeAllRanges();return r;
 }
-function copiar(){
-  const d=L[lang],t=texto.value.trim();
-  const bien=()=>{enviar.classList.add("copiado");$("av-t").textContent=d.ok;$("av-p").textContent=d.okp;aviso.classList.add("ver");};
-  const mal=()=>{if(copiaVieja(t))return bien();$("av-t").textContent=d.manual;$("av-p").textContent=d.manualp;aviso.classList.add("ver");texto.focus();texto.select();};
-  try{navigator.clipboard.writeText(t).then(bien,mal);}catch(e){mal();}
+function bien(){
+  const d=L[lang];copiado=true;enviar.classList.add("copiado");enviar.textContent=d.copiada;
+  abrir.classList.add("listo");estado.textContent=d.ok;
 }
-enviar.addEventListener("click",e=>{
-  if(enviar.getAttribute("aria-disabled")==="true"){e.preventDefault();
-    estado.textContent=rating?L[lang].falta2:L[lang].falta1;(rating?texto:cont.children[0]).focus();return;}
-  copiar();
+enviar.addEventListener("click",()=>{
+  const d=L[lang];
+  if(enviar.getAttribute("aria-disabled")==="true"){
+    estado.textContent=rating?d.falta2:d.falta1;(rating?texto:cont.children[0]).focus();return;}
+  const t=texto.value.trim();
+  $("resp-txt").textContent=t;$("respaldo").classList.add("ver");
+  const sync=copiaSincrona(t);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(bien,()=>{if(sync)bien();else estado.textContent=d.resp;});
+  }else if(sync)bien();else estado.textContent=d.resp;
 });
-$("recopiar").addEventListener("click",copiar);
+abrir.addEventListener("click",e=>{
+  if(!copiado){const d=L[lang];
+    if(enviar.getAttribute("aria-disabled")==="true"){e.preventDefault();estado.textContent=rating?d.falta2:d.falta1;return;}
+    enviar.click();}
+});
 idioma();
 }
 </script>
